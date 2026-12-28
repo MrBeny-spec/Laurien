@@ -8,3 +8,15 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Node modules frontend
+node_modules/
