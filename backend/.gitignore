@@ -33,3 +33,6 @@ LICENSE
 # model checkpoints
 *.pt
 *.tmp.env
+
+# Data on one can train and validate
+/backend/src/backend/data/
