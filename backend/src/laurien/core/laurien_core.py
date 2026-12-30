@@ -12,7 +12,7 @@ DUKASCOPY_INSTRUMENTS = {
     "USDJPY": instruments.INSTRUMENT_FX_MAJORS_USD_JPY,
 }
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "test"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "train"
 
 
 class LaurienBase():
@@ -20,7 +20,7 @@ class LaurienBase():
     def __init__(self):
         ...
 
-    def download_dukascopy(self, date_start: datetime, date_end: datetime, forex_list: str | list[str] = "EURUSD" , data_name: str = "test_data", data_location: Path = Path(DATA_DIR)) -> list[Path]:
+    def download_dukascopy(self, date_start: datetime, date_end: datetime, forex_list: str | list[str] = "EURUSD" , data_name: str = "train_data", data_location: Path = Path(DATA_DIR)) -> list[Path]:
 
         return_paths = []
 

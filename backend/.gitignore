@@ -35,4 +35,7 @@ LICENSE
 *.tmp.env
 
 # Data on one can train and validate
-/backend/src/backend/data/
+/backend/src/laurien/data/
+
+# Jupyter nb just for testings
+backend/src/laurien/testing.ipynb
