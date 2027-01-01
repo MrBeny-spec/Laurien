@@ -1,14 +1,2 @@
-
-
-
-
-
-
-class LaurienModelLoader():
-    def __init__(self):
-        ...
-
-    
-
-        
-    
+class LaurienModelLoader:
+    def __init__(self): ...

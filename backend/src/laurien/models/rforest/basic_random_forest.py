@@ -1,11 +1,14 @@
+import time
+from pathlib import Path
 
+import joblib
 from pandas import DataFrame
-
-
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 
-from backend.src.laurien.core.laurien_models_core import BaseModel
 from backend.src.laurien.config import Config
+from backend.src.laurien.core.laurien_models_core import BaseModel
+
+MODEL_DIR = Path(__file__).parent / "models" / "rforest"
 
 class BaseRandomForest(BaseModel):
 
@@ -30,9 +33,13 @@ class BaseRandomForest(BaseModel):
 
     def fit(self, train_input_df: DataFrame) -> None:
         # feature creation
+        start_time = time.time()
         model_input = train_input_df.DataFrame(index=train_input_df.index)
         
         self.model.fit()
+        print(f"It took {time.time() - start_time:.1f} s to proccess data and fit RandomForest model.")
+        joblib.dump(self.model, MODEL_DIR / f"{self.name}_rf.joblib")
+
         raise NotImplementedError("fit: TODO")
 
 

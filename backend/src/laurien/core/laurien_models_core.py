@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 
 from backend.src.laurien.config import Config
 
+
 class BaseModel(ABC):
     def __init__(self, config: Config, name: str):
         self.name = name
@@ -11,7 +12,7 @@ class BaseModel(ABC):
     @abstractmethod
     def fit(self, x_axis, y_axis):
         raise NotImplementedError(f"{self.name} has no fit method")
-    
+
     @abstractmethod
     def predict(self, x_axis):
         raise NotImplementedError(f"{self.name} has no predict method")

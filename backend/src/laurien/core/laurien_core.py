@@ -1,10 +1,8 @@
-
 from datetime import datetime
 from pathlib import Path
 
 import dukascopy_python.compat as duka
 from dukascopy_python.compat import instruments
-
 
 DUKASCOPY_INSTRUMENTS = {
     "EURUSD": instruments.INSTRUMENT_FX_MAJORS_EUR_USD,
@@ -15,12 +13,17 @@ DUKASCOPY_INSTRUMENTS = {
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "train"
 
 
-class LaurienBase():
-    
-    def __init__(self):
-        ...
+class LaurienBase:
+    def __init__(self): ...
 
-    def download_dukascopy(self, date_start: datetime, date_end: datetime, forex_list: str | list[str] = "EURUSD" , data_name: str = "train_data", data_location: Path = Path(DATA_DIR)) -> list[Path]:
+    def download_dukascopy(
+        self,
+        date_start: datetime,
+        date_end: datetime,
+        forex_list: str | list[str] = "EURUSD",
+        data_name: str = "train_data",
+        data_location: Path = Path(DATA_DIR),
+    ) -> list[Path]:
 
         return_paths = []
 
@@ -29,9 +32,11 @@ class LaurienBase():
 
         unknown_forex = [p for p in forex_list if p not in DUKASCOPY_INSTRUMENTS]
         if unknown_forex:
-            raise ValueError(f"Unknown forex input to download: {unknown_forex}. Choose from {list(DUKASCOPY_INSTRUMENTS)}")
+            raise ValueError(
+                f"Unknown forex input to download: {unknown_forex}. Choose from {list(DUKASCOPY_INSTRUMENTS)}"
+            )
 
-        data_location.mkdir(parents=True, exist_ok=True)  
+        data_location.mkdir(parents=True, exist_ok=True)
 
         for forex in forex_list:
             fetched_bid_data = duka.fetch(
@@ -50,9 +55,6 @@ class LaurienBase():
 
         return return_paths
 
-    def load_data(self, data_location: Path) -> None:
-        ...
-    
-    def forward(self) -> float:
-        ...
+    def load_data(self, data_location: Path) -> None: ...
 
+    def forward(self) -> float: ...
