@@ -18,8 +18,8 @@ class LaurienBase:
 
     def download_dukascopy(
         self,
-        date_start: datetime,
-        date_end: datetime,
+        date_start: datetime = datetime(2023, 1, 1),
+        date_end: datetime = datetime(2024, 1, 1),
         forex_list: str | list[str] = "EURUSD",
         data_name: str = "train_data",
         data_location: Path = Path(DATA_DIR),

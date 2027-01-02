@@ -7,11 +7,14 @@ import numpy
 from pandas import DataFrame, Series
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 
-from backend.src.laurien.config import Config
-from backend.src.laurien.core.laurien_models_core import BaseModel
+from laurien.config import Config
+from laurien.core.laurien_models_core import BaseModel
 
+# Time for which we will make target
+PREDICTION_TIME = 10
 
 # This features are what are inputs to random forest model
+# Features are defined in _make_features function
 FEATURES = ["ret_1", "ret_5", "ret_10", "ret_20", "ret_60", "volatility_ratio"]
 
 # Sets path where model will be saved
@@ -19,7 +22,7 @@ MODEL_DIR = Path(__file__).parent / "models" / "rforest"
 
 class ForexBasicRandomForest(BaseModel):
 
-    def __init__(self, config: Config, name: str, n_estimators: int = 100, max_depth: int = 5, random_state: int = 1, n_jobs: int = -2, max_features: float = 0.3):
+    def __init__(self, config: Config, name: str, n_estimators: int = 100, max_depth: int = 7, random_state: int = 1, n_jobs: int = -2, max_features: float = 0.3):
         super().__init__(config, name)
         if self.n_buckets is None:
             self.model = RandomForestRegressor(
@@ -57,7 +60,8 @@ class ForexBasicRandomForest(BaseModel):
         return input_df[FEATURES].dropna()
 
     def _make_targets(self, prepared_df: DataFrame) -> Series:
-        raise NotImplementedError("make target data: TODO")
+        target_df = ( numpy.log(prepared_df["price_adj"].shift(-PREDICTION_TIME)) - numpy.log(prepared_df["price_adj"]) ) / (prepared_df["volatility"] * PREDICTION_TIME **0.5)
+        return target_df.dropna()
 
     def fit(self, train_input_df: DataFrame) -> None:
         start_time = time.time()
@@ -67,16 +71,18 @@ class ForexBasicRandomForest(BaseModel):
         processed_x_input = self._make_features(prepared_input)
         processed_y_input = self._make_targets(prepared_input)
 
+        # keep only rows that have both features and target
+        common = processed_x_input.index.intersection(processed_y_input.index)
+        processed_x_input = processed_x_input.loc[common]
+        processed_y_input = processed_y_input.loc[common]
+
         self.model.fit(processed_x_input, processed_y_input)
         print(f"It took {time.time() - start_time:.1f} s to proccess data and fit RandomForest model.")
-        
-        
-        joblib.dump(self.model, MODEL_DIR / f"{self.name}_rf.joblib")
-
-        raise NotImplementedError("fit: TODO")
+       
+        # joblib.dump(self.model, MODEL_DIR / f"{self.name}_rf.joblib")
 
 
-    def predict(self, x_axis):
-        raise NotImplementedError("predict: TODO")
-
-    
+    def predict(self, test_input_df: DataFrame) -> None:
+        prepared_input = self._prepare_input(test_input_df)
+        processed_x_input = self._make_features(prepared_input)
+        return Series(self.model.predict(processed_x_input), index=processed_x_input.index, name="pred")

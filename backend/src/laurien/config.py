@@ -5,7 +5,7 @@ from dataclasses import dataclass
 class Config():
 
     # number of buckets for output
-    n_buckets = int | None = None
+    n_buckets: int | None = None
 
     # Since there is no __init__, you have nowhere to put extra checks.
     def __post_init__(self):
